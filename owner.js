@@ -14,9 +14,10 @@ const span = w => {
 
 function top() {
   const w = me.week?.numbers.week, pic = me.work.find(x => x.photos.length);
-  const hero = pic ? `<div class="hero" style="background-image:url('${photoUrl(pic.photos[0])}')"><p class="live">${esc(pic.what)}</p><div>` : `<div class="hero plain"><div>`;
+  const box = `<section><h2>${w ? `Your week, ${span(w)}` : "Your weekly report"}</h2>`;
+  const hero = box + (pic ? `<div class="hero" style="background-image:url('${photoUrl(pic.photos[0])}')"><p class="live">${esc(pic.what)}</p><div>` : `<div class="hero plain"><div>`);
   if (!w) return `${hero}<p>${esc(me.name)}</p><div class="big"><span class="w">Your first report is on its way</span></div>
-    <p class="s" style="margin-top:10px">Google needs a few days to count each week. Once your first full week is in, it shows here on a Friday.</p></div></div>`;
+    <p class="s" style="margin-top:10px">Google needs a few days to count each week. Once your first full week is in, it shows here on a Friday.</p></div></div></section>`;
   const dir = "directions" in w, parts = dir ? [w.calls, w.directions] : [w.calls];
   const all = parts.some(gone) ? null : parts.reduce((a, b) => a + b), old = dir ? [w.calls_before, w.directions_before] : [w.calls_before];
   const before = old.some(gone) ? null : old.reduce((a, b) => a + b);
@@ -25,10 +26,10 @@ function top() {
   const cells = [];
   if (dir) cells.push(cell(w.calls, "tapped call on Google"), cell(w.directions, "asked Google for directions"));
   if ("quotes" in w) cells.push(cell(w.quotes, "quote requests from your website"));
-  return `${hero}<p>${esc(me.name)}, week of ${span(w)}</p><div class="big">${gone(all)
+  return `${hero}<p>${esc(me.name)}</p><div class="big">${gone(all)
       ? `<span class="w">Google's count is not in yet</span>`
       : `<span${all > 99 ? ' class="l"' : ""}>${all.toLocaleString("en-US")}</span><em>${what}</em>`}</div></div></div>
-    <section style="padding-top:8px">${gone(all) || gone(before) ? "" : `<p class="s">The week before was ${before.toLocaleString("en-US")}.</p>`}
+    ${gone(all) || gone(before) ? "" : `<p class="s">The week before was ${before.toLocaleString("en-US")}.</p>`}
     ${cells.length ? `<div class="split">${cells.join("")}</div>` : ""}</section>`;
 }
 
@@ -62,14 +63,14 @@ function months() {
   const row = k => m[k] ? `<div class="b">${names[k]}${bar(m[k][0])}${bar(m[k][1])}</div>` : "";
   if (["calls", "directions", "quotes"].every(k => !m[k] || m[k].every(gone))) return "";
   const lastDay = new Date(+m.this.slice(0, 4), +m.this.slice(5), 0).getDate();
-  return `<section><h2>${monthName(m.this)} against ${monthName(m.last)}</h2>
+  return `<section><h2>${monthName(m.this)} vs. ${monthName(m.last)}</h2>
     <p class="s">${m.days >= lastDay ? "The full month against the one before." : `First ${m.days} days of each month, so it's a fair match.`}</p>
     <div class="key"><span>${monthName(m.this)}</span><span>${monthName(m.last)}</span></div>
     <div class="bars"><h3>From Google</h3>${row("calls")}${row("directions")}${m.quotes ? `<h3>From your website</h3>${row("quotes")}` : ""}</div></section>`;
 }
 
 function did() {
-  const list = me.work.length ? `<section><h2>What we did lately</h2><ol>${me.work.map(x => `<li><time datetime="${x.day}">${weekday(x.day)}<br>${shortDay(x.day)}</time><div>${esc(x.what)}${x.small ? `<small>${esc(x.small)}</small>` : ""}${
+  const list = me.work.length ? `<section><h2>What we did for you</h2><ol>${me.work.map(x => `<li><time datetime="${x.day}">${weekday(x.day)}<br>${shortDay(x.day)}</time><div>${esc(x.what)}${x.small ? `<small>${esc(x.small)}</small>` : ""}${
     x.photos.length ? `<div class="ph">${x.photos.slice(0, 2).map(p => `<img src="${photoUrl(p)}" alt="" loading="lazy">`).join("")}</div>` : ""}</div></li>`).join("")}</ol></section>` : "";
   const r = me.week?.review;
   const rev = r || me.review_link ? `<section><h2>${r?.text ? "Your newest review" : "Your reviews"}</h2>${r?.text ? `<q>${esc(r.text)}</q>` : ""}

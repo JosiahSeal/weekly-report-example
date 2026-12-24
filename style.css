@@ -39,3 +39,15 @@ form .btn{margin-top:0}
 q{display:block;quotes:none;font-size:18px;line-height:1.4;margin-top:12px;padding-left:14px;border-left:3px solid var(--g)}
 .wait{margin-top:12px;font-size:15px;color:var(--m)}
 footer{margin-top:36px;padding:20px 20px 40px;border-top:1px solid var(--l);font-size:15px;color:var(--m)}footer b{color:var(--t)}
+/* The report: every part sits in its own box with its name on a bar across the top. */
+.report header{padding-bottom:4px}
+.report section{margin:16px 12px 0;padding:0 16px 20px;background:#0A0F12;border:1.5px solid rgba(150,209,89,.5);border-radius:8px;overflow:hidden}
+.report h2{margin:0 -16px 16px;padding:12px 16px;font-size:19px;background:#1B2A1C;border-bottom:1.5px solid rgba(150,209,89,.5)}
+.report .hero:not(.plain){margin:-16px -16px 0;min-height:320px}.report .hero.plain{padding-top:0}.report .hero.plain>div{padding:0 0 8px}.report .hero:not(.plain)>div{padding:0 16px 8px}.report .live{left:16px;right:16px}
+.report .hero p+.big{margin-top:10px}.report .split{border-bottom:0;margin-bottom:-8px}
+.report form{border:0;padding:0}
+.report li:first-child{border-top:0;padding-top:0}.report li:last-child{padding-bottom:0}.report ol{margin-top:0}
+.report .won{margin-top:0}.report q{margin-top:0}
+.report .bars h3{padding-top:14px;border-top:1px solid var(--l)}
+.report .big:has(.l){flex-wrap:wrap;gap:8px 12px}
+.report footer{border-top:0;margin-top:8px}
